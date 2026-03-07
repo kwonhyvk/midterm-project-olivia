@@ -10,9 +10,7 @@ function App() {
   const [deadline, setDeadline] = useState("");
 
   const [tasks, setTasks] = useState([]);
-
   const [filter, setFilter] = useState("all");
-
   const [errors, setErrors] = useState({});
 
   const handleSubmit = (e) => {
@@ -70,121 +68,150 @@ function App() {
 
   return (
     <div className="header">
-    <p className="subtitle">WEEK 1 - PREPARATION MIDTERM PROJECT</p>
+
+      <p className="subtitle">WEEK 1 - PREPARATION MIDTERM PROJECT</p>
       <h1>Task Management Dashboard</h1>
-      <div className="difficulty"> MEDIUM DIFFICULTY - 2 DAYS (ini punya Olivia)</div>
-      
-    <div className="container">
-      <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          placeholder="Task Title"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-        />
-        <p className="error">{errors.title}</p>
+      <div className="difficulty">
+        MEDIUM DIFFICULTY - 2 DAYS (ini punya Olivia)
+      </div>
 
-        <select
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
-        >
-          <option value="">Select Category</option>
-          <option value="Study">Study</option>
-          <option value="Work">Work</option>
-          <option value="Health">Health</option>
-        </select>
-        <p className="error">{errors.category}</p>
+      <div className="container">
 
-        <div>
-          <label>
+        {/* LEFT SIDE */}
+        <div className="left-panel">
+          <h3 className="section-title">ADD NEW TASK</h3>
+
+          <form onSubmit={handleSubmit}>
+
             <input
-              type="radio"
-              value="Low"
-              checked={priority === "Low"}
-              onChange={(e) => setPriority(e.target.value)}
+              type="text"
+              placeholder="Task Title"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
             />
-            Low
-          </label>
+            <p className="error">{errors.title}</p>
 
-          <label>
-            <input
-              type="radio"
-              value="Medium"
-              checked={priority === "Medium"}
-              onChange={(e) => setPriority(e.target.value)}
-            />
-            Medium
-          </label>
+            <select
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+            >
+              <option value="">Select Category</option>
+              <option value="Study">Study</option>
+              <option value="Work">Work</option>
+              <option value="Health">Health</option>
+            </select>
+            <p className="error">{errors.category}</p>
 
-          <label>
+            <div>
+              <label>
+                <input
+                  type="radio"
+                  value="Low"
+                  checked={priority === "Low"}
+                  onChange={(e) => setPriority(e.target.value)}
+                />
+                Low
+              </label>
+
+              <label>
+                <input
+                  type="radio"
+                  value="Medium"
+                  checked={priority === "Medium"}
+                  onChange={(e) => setPriority(e.target.value)}
+                />
+                Medium
+              </label>
+
+              <label>
+                <input
+                  type="radio"
+                  value="High"
+                  checked={priority === "High"}
+                  onChange={(e) => setPriority(e.target.value)}
+                />
+                High
+              </label>
+            </div>
+            <p className="error">{errors.priority}</p>
+
             <input
-              type="radio"
-              value="High"
-              checked={priority === "High"}
-              onChange={(e) => setPriority(e.target.value)}
+              type="date"
+              value={deadline}
+              onChange={(e) => setDeadline(e.target.value)}
             />
-            High
-          </label>
+            <p className="error">{errors.deadline}</p>
+
+            <button type="submit">Add Task</button>
+
+          </form>
+
         </div>
-        <p className="error">{errors.priority}</p>
 
-        <input
-          type="date"
-          value={deadline}
-          onChange={(e) => setDeadline(e.target.value)}
-        />
-        <p className="error">{errors.deadline}</p>
+        {/* RIGHT SIDE */}
+        <div className="right-panel">
+        <h3 className="section-title">STATISTICS</h3>
+          <div className="stats">
 
-        <button type="submit">Add Task</button>
+  <div className="stat-box">
+    <h2>{total}</h2>
+    <p>Total Tasks</p>
+  </div>
 
-      </form>
+  <div className="stat-box">
+    <h2>{completed}</h2>
+    <p>Completed</p>
+  </div>
 
-      {/* STATISTICS */}
-      <div className="stats">
-        <p>Total: {total}</p>
-        <p>Completed: {completed}</p>
-        <p>Pending: {pending}</p>
-      </div>
+  <div className="stat-box">
+    <h2>{pending}</h2>
+    <p>Pending</p>
+  </div>
 
-      {/* FILTER */}
-      <div className="filters">
-        <button onClick={() => setFilter("all")}>All</button>
-        <button onClick={() => setFilter("completed")}>Completed</button>
-        <button onClick={() => setFilter("pending")}>Pending</button>
-      </div>
+</div>
 
-      {/* TASK LIST */}
-      <div>
+          <h3 className="section-title">FILTERS</h3>
+          <div className="filters">
+            <button onClick={() => setFilter("all")}>All</button>
+            <button onClick={() => setFilter("completed")}>Completed</button>
+            <button onClick={() => setFilter("pending")}>Pending</button>
+          </div>
 
-        {filteredTasks.map((task) => (
-          <div key={task.id} className="task">
+          <div className="task-list">
 
-            <h3 style={{
-              textDecoration: task.completed ? "line-through" : "none"
-            }}>
-              {task.title}
-            </h3>
+            {filteredTasks.map((task) => (
+              <div key={task.id} className="task">
 
-            <p>{task.category}</p>
-            <p>{task.priority}</p>
-            <p>{task.deadline}</p>
+                <h3
+                  style={{
+                    textDecoration: task.completed ? "line-through" : "none"
+                  }}
+                >
+                  {task.title}
+                </h3>
 
-            <button onClick={() => toggleComplete(task.id)}>
-              {task.completed ? "Undo" : "Complete"}
-            </button>
+                <p>{task.category}</p>
+                <p>{task.priority}</p>
+                <p>{task.deadline}</p>
 
-            <button onClick={() => deleteTask(task.id)}>
-              Delete
-            </button>
+                <button onClick={() => toggleComplete(task.id)}>
+                  {task.completed ? "Undo" : "Complete"}
+                </button>
+
+                <button onClick={() => deleteTask(task.id)}>
+                  Delete
+                </button>
+
+              </div>
+            ))}
 
           </div>
-        ))}
+
+        </div>
 
       </div>
 
     </div>
-  
-   </div>
   );
 }
 
